@@ -2,7 +2,7 @@
 
 A local-first personal agent harness, initially using AdaL's public Python Agent SDK as its execution runtime.
 
-KonZ is named after Konrad Zuse, who built and ran the first working programmable computer (the Z3, 1941). The name follows the pattern of AdaL: a first name plus the start of the surname.
+KonZ is named after Konrad Zuse, who built and ran the first working programmable computer (the Z3, 1941).
 
 > This is a new project in an early foundation stage. It is not a replacement for AdaL yet, does not reproduce AdaL's connectors or UI, and has not been verified against a live AdaL account.
 
