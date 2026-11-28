@@ -9,12 +9,21 @@ KonZ is named after Konrad Zuse, who built and ran the first working programmabl
 ## Current foundation
 
 - An append-only, versioned local SQLite event ledger with ordered event IDs, idempotency keys, crash-safe SQLite transactions and derived job status.
-- A bounded AdaL SDK turn adapter with streamed progress, explicit approval callbacks, cancellation on timeout, and resumable AdaL session IDs.
+- A bounded AdaL SDK turn adapter with streamed progress, explicit approval callbacks, cancellation on turn timeout, and resumable AdaL session IDs. Interactive approval timeout has a known unresolved issue (#1).
 - A task model for optional, falsifiable acceptance criteria. It records the criteria, but does not yet run their verifiers.
 - A CLI for one-turn runs, status, event inspection, resume, and explicit job-history purge.
 - Tests use a fake AdaL boundary. They do not make billable model calls.
 
 The ledger is local audit history, not cryptographically tamper-proof storage. By default it lives in `~/.konz/runs.sqlite3`, with restrictive file permissions on the database. It stores task prompts, final assistant answers, AdaL session IDs, workspace paths, progress types, tool names/statuses, approval decisions and failure summaries. It intentionally omits raw model-thought text and tool arguments/results. Error messages can still include sensitive details, so inspect the local database and use `konz purge` when appropriate. Purging is logical deletion; it cannot promise forensic erasure from filesystem snapshots, backups, or storage media. There is no encryption-at-rest or OS sandbox in this first cut. AdaL's tools run with the current user's permissions.
+
+## Tracked next work
+
+- #1: fix the interactive approval timeout path so a denied or timed-out prompt cannot block the CLI.
+- #2: add an opt-in, recommendation-only model routing layer.
+- #3: add a KonZ-native workflow layer for playbooks, validation and evidence-backed criteria.
+- #4: explore an OpenWorker-based desktop shell and opt-in external capability tools.
+
+These are planned work items. They are not part of the current foundation.
 
 ## Requirements and setup
 
@@ -71,7 +80,7 @@ Progress may show assistant output, tool names/statuses and a generic "thinking"
 
 ## Project status and known gaps
 
-This repository currently records one SDK turn. It does not yet provide a multi-phase task planner, deterministic acceptance-criterion verifier, worktree manager, sandbox, semantic memory, connector catalog, OAuth flow, marketplace, plugin runtime, capability router, subagent scheduler, desktop UI, web server, or remote orchestration. It does not control whether AdaL internally chooses built-in capabilities or delegates to workers. Progress handling is an adapter over documented SDK events and must be checked against a real SDK installation before production use.
+This repository currently records one SDK turn. It does not yet provide a multi-phase task planner, deterministic acceptance-criterion verifier, worktree manager, sandbox, semantic memory, connector catalog, OAuth flow, marketplace, plugin runtime, capability router, subagent scheduler, desktop UI, web server, or remote orchestration. Planned directions are tracked in issues #1 to #4, but none is implemented yet. It does not control whether AdaL internally chooses built-in capabilities or delegates to workers. Progress handling is an adapter over documented SDK events and must be checked against a real SDK installation before production use.
 
 Open `docs/product-brief.md` and `docs/architecture.md` for the direction and trade-offs. `docs/research-notes.md` records the public sources reviewed.
 

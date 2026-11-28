@@ -6,7 +6,7 @@
 
 ## Product boundary
 
-The project is a personal, local-first agent harness. It may eventually offer a desktop interface, but no UI shell is selected. AdaL is the initial model/runtime provider through its documented Python SDK. The SDK starts AdaL as a local subprocess and exposes streamed events, persistent sessions, model selection, cancellation and a per-tool permission callback. The harness owns the outer workflow and local run record. [Official AdaL SDK overview](https://docs.sylph.ai/integration/sdk/overview) [API reference](https://docs.sylph.ai/integration/sdk/api-reference/)
+The project is a personal, local-first agent harness. A desktop shell is a planned integration direction, but no shell is implemented in this repository. AdaL is the initial model/runtime provider through its documented Python SDK. The SDK starts AdaL as a local subprocess and exposes streamed events, persistent sessions, model selection, cancellation and a per-tool permission callback. The harness owns the outer workflow and local run record. [Official AdaL SDK overview](https://docs.sylph.ai/integration/sdk/overview) [API reference](https://docs.sylph.ai/integration/sdk/api-reference/)
 
 The public AdaL integration surface is a client contract, not disclosure of AdaL's private server implementation. We should depend only on its documented SDK interface and version, not copy assumptions about internal desktop/app architecture. The pinned upstream source revision is recorded in `pyproject.toml`; live compatibility is still unverified.
 
